@@ -1,0 +1,28 @@
+=== TEOREMA #1591 DE MILO — COLAPSO DIAGONAL Y ANTIDIAGONAL EN 40 TNC (colapso_diagonal_y_antidiagonal_TNC_8_172) ===
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SORRY_PURO: 0
+SORRY_VERIFICADO: 0
+NATIVE_DECIDE_TOTAL: /tmp/build_teorema1591/Teorema1591ColapsoDiagonalAntidiagonalTNC.lean:0
+/tmp/build_teorema1591/Teorema1591ColapsoDiagonalAntidiagonalTNCVerificado.lean:0
+=== PASO 1: COMPILACION SERIAL EXTRACTO PURO (LEAN_NUM_THREADS=1, -j 1) ===
+'MILO_Seccion_8_172.colapso_diagonal_y_antidiagonal_TNC_8_172' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_PURO: 0
+=== PASO 2: COMPILACION SERIAL OBJETIVO VERIFICADO (LEAN_NUM_THREADS=1, -j 1) ===
+'MILO_Seccion_8_172.colapso_diagonal_y_antidiagonal_TNC_8_172' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_172.puente_segundo_eje_pos1_pos2_1591' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO_Seccion_8_172.descenso_2adico_y_cuadrado_k_j_1591' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO_Seccion_8_172.necesidad_imparidad_ur_y_contraejemplo_par_1591' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_172.testigos_mod64_TNC_1591' depends on axioms: [propext, Quot.sound]
+'MILO_Seccion_8_172.teorema_1591_maestro_colapso_diagonal_antidiagonal_tnc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS_FIN: 0
+0

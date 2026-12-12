@@ -1,0 +1,54 @@
+================================================================================
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #1591 DE MILO
+================================================================================
+Fecha local (Honda, Tolima, Colombia): 2026-12-11
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Teorema del Índice Maestro: #1591 (MILO_Seccion_8_172.colapso_diagonal_y_antidiagonal_TNC_8_172)
+Fuente interna: FORMAL_N3/TNC40_Unicidad2Adica_y_Mod64_8_172.lean (líneas 29–69 y 221–240)
+Sección: 8.172 (Nivel 3 / N3, rama c = 1, bloque 40 TNC)
+
+1. CONFIGURACION REPRODUCIBLE
+   - lean-toolchain : leanprover/lean4:v4.36.0
+   - Lean compiler  : Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+   - Paquete Lake   : «Teorema1591ColapsoDiagonalAntidiagonalTNC»
+   - Mathlib rev    : fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (sincronizado en lakefile.lean y lake-manifest.json)
+   - Ejecución      : serial estricta (LEAN_NUM_THREADS=1, lean -j 1, máx. 2 núcleos)
+   - Procesos Lean activos al cierre: 0
+
+2. RESULTADO DE COMPILACION
+   - Extracto puro (Teorema1591ColapsoDiagonalAntidiagonalTNC.lean)             : EXIT_CODE = 0
+   - Objetivo verificado (Teorema1591ColapsoDiagonalAntidiagonalTNCVerificado.lean): EXIT_CODE = 0
+   - Conteo de `sorry` en ambos archivos                                        : 0
+   - Conteo de `sorryAx` en #print axioms                                       : 0
+   - Conteo de `native_decide` en ambos archivos                                : 0
+
+3. AUDITORIA EXACTA DE #print axioms (6 DECLARACIONES)
+   [1] colapso_diagonal_y_antidiagonal_TNC_8_172
+       -> [propext, Classical.choice, Quot.sound]
+   [2] puente_segundo_eje_pos1_pos2_1591
+       -> [propext, Classical.choice, Quot.sound]
+   [3] descenso_2adico_y_cuadrado_k_j_1591
+       -> [propext, Classical.choice, Quot.sound]
+   [4] necesidad_imparidad_ur_y_contraejemplo_par_1591
+       -> [propext, Classical.choice, Quot.sound]
+   [5] testigos_mod64_TNC_1591
+       -> [propext, Quot.sound]
+   [6] teorema_1591_maestro_colapso_diagonal_antidiagonal_tnc
+       -> [propext, Classical.choice, Quot.sound]
+
+4. COBERTURA Y ALCANCE HONESTO
+   - Demuestra incondicionalmente para toda precisión 2-ádica 2^N (N ∈ ℕ), todo entero
+     impar u_r, todo A ∈ ZMod (2^N) y todo ε_r ∈ {+1, -1} que la ecuación del segundo eje
+     en el régimen s_q = w_q = s_r = 1 (tanto en Posición 1 como en Posición 2) fuerza:
+       * k ≡ j (mod 2^N) cuando ε_r = +1;
+       * k + j ≡ 0 (mod 2^N) cuando ε_r = -1;
+       * k² ≡ j² (mod 2^N) y 2^N ∣ (k² - j²) para ambos signos.
+   - Demuestra la necesidad estricta de u_r % 2 = 1 para todo N ≥ 1 y todo u_r par mediante
+     el contraejemplo universal (k, j) = (0, 2^(N-1)), más los testigos en ZMod 4.
+   - Certifica los testigos en el régimen real mod 64 (u_r = 17, A = 3): diagonal (7, 71) y
+     antidiagonal (5, 59) con 59² - 5² = 3456 = 64 · 54.
+   - NO cierra globalmente las 40 TNC ni el Nivel 3 (N3), ni resuelve el problema general 9/9
+     (ω(E) ≥ 4), que permanecen explícitamente abiertos.
+
+ESTADO FINAL: VERIFICADO Y APROBADO (0 errores, 0 sorry, 0 sorryAx, solo axiomas estándar).
+================================================================================

@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#1591 de MILO}\\[5pt]
+{\large Colapso diagonal y antidiagonal $2$-\'adico en el r\'egimen $s_q = w_q = s_r = 1$ de \texttt{40 TNC} ($c=1$, $N_3$)}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia --- \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 11 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Esta memoria presenta la demostraci\'on detallada, paso a paso y en aritm\'etica entera exacta, del \textbf{Teorema \#1591 del \'Indice Maestro de MILO}:
+\begin{itemize}
+  \item {\small\path{MILO_Seccion_8_172.colapso_diagonal_y_antidiagonal_TNC_8_172}}
+\end{itemize}
+junto con sus cuatro motores estructurales y el Teorema Maestro formalizados en Lean~4.36.0 + Mathlib.
+
+El marco es el problema $9/9$ estrictamente positivo de cuadrados m\'agicos $3\times 3$ de cuadrados perfectos ($+z^2>0$, $z\in\mathbb{Z}_{>0}$, ocho sumas iguales a $3E$, primitividad). Con los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) cerrados incondicionalmente, la Secci\'on~8.172 de $N_3$ ($\omega(E)=3$, rama $c=1$, bloque \texttt{40 TNC}) analiza el sistema lineal de los dos ejes m\'odulo $2^N$. El Teorema~\#1591 establece el colapso exacto entre las variables $k$ y $j$ cuando $s_q=w_q=s_r=1$.
+
+\textbf{Enunciado completo del Teorema \#1591 y sus motores estructurales.}
+\begin{enumerate}
+  \item \textbf{Teorema \#1591:} para todo $N\in\mathbb{N}$, todo $u_r\in\mathbb{Z}$ impar ($u_r\equiv 1\pmod{2}$), todo $\varepsilon_r\in\{+1,-1\}$, todos $k,j\in\mathbb{Z}$ y todo $A\in\mathbb{Z}/2^N\mathbb{Z}$, si $A+u_r k = A+\varepsilon_r u_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$, entonces $k=j$ en $\mathbb{Z}/2^N\mathbb{Z}$ si $\varepsilon_r=+1$, y $k+j=0$ en $\mathbb{Z}/2^N\mathbb{Z}$ si $\varepsilon_r=-1$.
+  \item \textbf{Motor~1 ({\small\path{puente_segundo_eje_pos1_pos2_1591}}):} equivalencia exacta desde Posici\'on~1 ($2q_v-t=r_v$) y Posici\'on~2 ($2t-q_v=r_v$) hacia $k=\varepsilon_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$, junto con la identidad cuadr\'atica $k^2=j^2$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+  \item \textbf{Motor~2 ({\small\path{descenso_2adico_y_cuadrado_k_j_1591}}):} divisibilidades enteras $2^N\mid(k-j)$ ($\varepsilon_r=+1$), $2^N\mid(k+j)$ ($\varepsilon_r=-1$), $2^N\mid(k^2-j^2)$ para ambos signos, y unicidad de la clase de $j$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+  \item \textbf{Motor~3 ({\small\path{necesidad_imparidad_ur_y_contraejemplo_par_1591}}):} necesidad estricta de $2\nmid u_r$ mediante dos testigos en $\mathbb{Z}/4\mathbb{Z}$ y el contraejemplo universal $(k,j)=(0,2^{N-1})$ para todo $N\ge 1$ y todo $u_r$ par.
+  \item \textbf{Motor~4 ({\small\path{testigos_mod64_TNC_1591}}):} testigos aritm\'eticos exactos en $\mathbb{Z}/64\mathbb{Z}$ ($u_r=17$, $A=3$): rama diagonal $(7,71)$ y rama antidiagonal $(5,59)$.
+\end{enumerate}
+
+\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado cierra incondicionalmente la reducci\'on diagonal/antidiagonal $2$-\'adica en el r\'egimen $s_q=w_q=s_r=1$ de \texttt{40 TNC} (Secci\'on~8.172). No cierra globalmente las \texttt{40 TNC} ni el Nivel~3 ($N_3$), ni resuelve el problema general $9/9$ con $\omega(E)\ge 4$, los cuales permanecen expl\'icitamente abiertos.
+
+\section*{Paso 1. Lema de cancelaci\'on de factores impares m\'odulo $2^N$}
+
+\textbf{Lema.} \textit{Para todo $N\in\mathbb{N}$ y cualesquiera $c,x\in\mathbb{Z}$ con $c\equiv 1\pmod{2}$, si $2^N\mid cx$, entonces $2^N\mid x$.}
+
+\textit{Demostraci\'on por inducci\'on en $N$.}
+Para $N=0$ se tiene $2^0=1\mid x$ trivialmente. Supongamos el lema v\'alido para $n$ y que $2^{n+1}\mid cx$, es decir, existe $q\in\mathbb{Z}$ tal que $cx = 2^{n+1}q = 2(2^n q)$. En particular $2\mid cx$. Si $x$ fuera impar, escribiendo $c=2q_c+1$ y $x=2q_x+1$ resultaría
+\[
+  cx = 2(2q_c q_x + q_c + q_x) + 1 \equiv 1 \pmod{2},
+\]
+contradicci\'on. Luego $x$ es par: $x = 2q_x$ con $q_x\in\mathbb{Z}$. Sustituyendo en $cx = 2^{n+1}q$ resulta $2(c q_x) = 2(2^n q)$, de donde $c q_x = 2^n q$, es decir, $2^n\mid c q_x$. Por hip\'otesis de inducci\'on, $2^n\mid q_x$, luego existe $t\in\mathbb{Z}$ con $q_x = 2^n t$, y por tanto $x = 2q_x = 2^{n+1}t$, esto es, $2^{n+1}\mid x$.
+
+Como corolario inmediato en $\mathbb{Z}/2^N\mathbb{Z}$, si $c\equiv 1\pmod{2}$ y $(c\bmod 2^N)\cdot(x\bmod 2^N) = 0$, entonces $2^N\mid cx$, luego $2^N\mid x$ y por consiguiente $x\equiv 0\pmod{2^N}$.
+
+\section*{Paso 2. Demostraci\'on del Teorema \#1591}
+
+Sean $N\in\mathbb{N}$, $u_r,k,j,\varepsilon_r\in\mathbb{Z}$ con $u_r\equiv 1\pmod{2}$, $\varepsilon_r\in\{+1,-1\}$, y $A\in\mathbb{Z}/2^N\mathbb{Z}$ tales que
+\[
+  A + u_r k = A + \varepsilon_r u_r j \qquad \text{en } \mathbb{Z}/2^N\mathbb{Z}.
+\]
+\begin{itemize}
+  \item \textbf{Caso $\varepsilon_r = +1$:} restando $A + u_r j$ en ambos miembros se obtiene $u_r(k-j) = 0$ en $\mathbb{Z}/2^N\mathbb{Z}$. Aplicando el Paso~1 con $c=u_r$ (impar) y $x=k-j$ resulta $k-j = 0$ en $\mathbb{Z}/2^N\mathbb{Z}$, es decir, $k = j$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+  \item \textbf{Caso $\varepsilon_r = -1$:} la ecuaci\'on se escribe $A + u_r k = A - u_r j$, de modo que sumando $u_r j$ y restando $A$ obtenemos $u_r(k+j) = 0$ en $\mathbb{Z}/2^N\mathbb{Z}$. Por el Paso~1 con $c=u_r$ y $x=k+j$ se concluye $k+j = 0$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+\end{itemize}
+
+\section*{Paso 3. Puente Posici\'on~1 / Posici\'on~2 y equivalencia cuadr\'atica (Motor~1)}
+
+En el bloque \texttt{40 TNC}, bajo $s_q=w_q=s_r=1$, definimos en $\mathbb{Z}/2^N\mathbb{Z}$:
+\[
+  t = A + u_r k, \qquad q_v = 1\cdot(A + 1\cdot u_r k) = t, \qquad r_v = 1\cdot(A + \varepsilon_r u_r j).
+\]
+Entonces tanto la Posici\'on~1 ($2q_v - t = r_v$) como la Posici\'on~2 ($2t - q_v = r_v$) se simplifican algebraicamente a $t = r_v$, es decir, $A+u_r k = A+\varepsilon_r u_r j$. Por el Paso~2, esta igualdad implica $k=\varepsilon_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$ (uniendo los dos casos $\varepsilon_r=\pm 1$). Rec\'iprocamente, si $k=\varepsilon_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$, multiplicando por $u_r$ y sumando $A$ se recupera $A+u_r k = A+\varepsilon_r u_r j$, luego se satisface $2q_v-t=r_v$. Finalmente, elevando $k=\varepsilon_r j$ al cuadrado y usando $\varepsilon_r^2=1$ se obtiene $k^2 = j^2$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+
+\section*{Paso 4. Descenso entero $2$-\'adico y unicidad de $j$ (Motor~2)}
+
+Por la caracterizaci\'on $(x\bmod 2^N)=0 \iff 2^N\mid x$ en $\mathbb{Z}$, el Paso~2 produce inmediatamente:
+\[
+  \varepsilon_r=+1 \implies 2^N\mid(k-j), \qquad \varepsilon_r=-1 \implies 2^N\mid(k+j).
+\]
+Como $k^2 - j^2 = (k-j)(k+j)$, en cualquiera de los dos casos uno de los factores es m\'ultiplo de $2^N$, luego $2^N\mid(k^2-j^2)$ incondicionalmente. Adem\'as, si otro entero $j'$ satisface $A+u_r k = A+\varepsilon_r u_r j'$ en $\mathbb{Z}/2^N\mathbb{Z}$, entonces en $\mathbb{Z}/2^N\mathbb{Z}$ se cumple $j=k=j'$ (si $\varepsilon_r=+1$) o $j=-k=j'$ (si $\varepsilon_r=-1$), estableciendo la unicidad de la clase de $j$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+
+\section*{Paso 5. Necesidad estricta de $2\nmid u_r$ y testigos m\'odulo $64$ (Motores~3 y~4)}
+
+Para probar que la imparidad de $u_r$ es indispensable en todo nivel $N\ge 1$, sea $u_r = 2m$ par y sea $j = 2^{N-1}$. Como $N\ge 1$, se verifica $2\cdot 2^{N-1} = 2^N$, luego
+\[
+  u_r j = (2m)\cdot 2^{N-1} = m\cdot 2^N \equiv 0 \pmod{2^N},
+\]
+por lo que $A + u_r\cdot 0 = A + u_r\cdot 2^{N-1}$ en $\mathbb{Z}/2^N\mathbb{Z}$. Sin embargo, si fuera $0 = 2^{N-1}$ en $\mathbb{Z}/2^N\mathbb{Z}$, existir\'ia $q\in\mathbb{Z}$ con $2^{N-1} = 2^N q = 2\cdot 2^{N-1}q$; dividiendo por $2^{N-1}>0$ resultar\'ia $1=2q$, imposible en $\mathbb{Z}$. En el caso concreto $N=2$ ($\mathbb{Z}/4\mathbb{Z}$), $u_r=2$, $A=3$:
+\begin{itemize}
+  \item $\varepsilon_r=+1$, $(k,j)=(1,3)$: $3+2\cdot 1 = 5 \equiv 1 \equiv 9 = 3+2\cdot 3\pmod{4}$, pero $1\not\equiv 3\pmod{4}$;
+  \item $\varepsilon_r=-1$, $(k,j)=(1,1)$: $3+2\cdot 1 = 5 \equiv 1 \equiv 1 = 3-2\cdot 1\pmod{4}$, pero $1+1=2\not\equiv 0\pmod{4}$.
+\end{itemize}
+
+En sentido positivo, en el r\'egimen real m\'odulo $64$ ($N=6$, $u_r=17$, $A=3$) de la Secci\'on~8.172:
+\begin{itemize}
+  \item \textbf{Diagonal ($\varepsilon_r=+1$), $(k,j)=(7,71)$:} $3+17\cdot 7 = 122 \equiv 58\pmod{64}$, $3+17\cdot 71 = 1210 = 18\cdot 64 + 58 \equiv 58\pmod{64}$ y $71-7 = 64$.
+  \item \textbf{Antidiagonal ($\varepsilon_r=-1$), $(k,j)=(5,59)$:} $3+17\cdot 5 = 88 \equiv 24\pmod{64}$, $3-17\cdot 59 = -1000 = -16\cdot 64 + 24 \equiv 24\pmod{64}$, $5+59=64$ y $59^2-5^2 = 3481 - 25 = 3456 = 64\cdot 54$.
+\end{itemize}
+
+\section*{Paso 6. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los dos m\'odulos Lean del paquete se compilaron en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) con Lean~4.36.0 y Mathlib fijado al commit indicado, obteniendo \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx} y \texttt{0 native\_decide}:
+\begin{itemize}
+  \item Extracto puro: {\small\path{Teorema1591ColapsoDiagonalAntidiagonalTNC.lean}}
+  \item Objetivo verificado: {\small\path{Teorema1591ColapsoDiagonalAntidiagonalTNCVerificado.lean}}
+  \item Commit de Mathlib: {\small\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}
+\end{itemize}
+
+Las seis declaraciones auditadas con \texttt{\#print axioms} dependen \'unicamente de axiomas est\'andar:
+\begin{itemize}
+  \item {\small\path{testigos_mod64_TNC_1591}}: \texttt{[propext, Quot.sound]}.
+  \item {\small\path{colapso_diagonal_y_antidiagonal_TNC_8_172}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{puente_segundo_eje_pos1_pos2_1591}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{descenso_2adico_y_cuadrado_k_j_1591}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{necesidad_imparidad_ur_y_contraejemplo_par_1591}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{teorema_1591_maestro_colapso_diagonal_antidiagonal_tnc}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\textbf{Cierre de alcance:} la verificaci\'on formal cubre incondicionalmente el colapso diagonal y antidiagonal $2$-\'adico en el r\'egimen $s_q=w_q=s_r=1$ de \texttt{40 TNC} (Secci\'on~8.172). El cierre global de \texttt{40 TNC}, el cierre global de $N_3$ y el problema general $9/9$ para centros con $\omega(E)\ge 4$ permanecen expl\'icitamente abiertos.
+
+\end{document}

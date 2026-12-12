@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Colapso diagonal y antidiagonal $2$-\'adico en el r\'egimen $s_q = w_q = s_r = 1$ de \texttt{40 TNC} ($c=1$, $N_3$)}\\[6pt]
+{\large Teorema \#1591 del \'Indice Maestro de MILO}\\[4pt]
+{\small\texttt{colapso\_diagonal\_y\_antidiagonal\_TNC\_8\_172}}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia --- \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 11 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el problema abierto de los cuadrados m\'agicos $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2>0$, $z\in\mathbb{Z}_{>0}$, ocho sumas m\'agicas, primitividad), el Nivel~3 ($N_3$: centros triprimos $E=p^{2a}q^{2b}r^{2c}$) presenta en la rama $c=1$ el bloque de las \texttt{40 TNC} abiertas (Secci\'on~8.172). Se demuestra y certifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#1591: para toda precisi\'on $2$-\'adica $2^N$ ($N\in\mathbb{N}$), todo entero impar $u_r$, todo $A\in\mathbb{Z}/2^N\mathbb{Z}$ y todo $\varepsilon_r\in\{+1,-1\}$, la ecuaci\'on del segundo eje en el r\'egimen $s_q=w_q=s_r=1$ (tanto en Posici\'on~1 como en Posici\'on~2) equivale exactamente a $k\equiv \varepsilon_r j\pmod{2^N}$, imponiendo el colapso diagonal ($\varepsilon_r=+1$), el colapso antidiagonal ($\varepsilon_r=-1$) y la divisibilidad $2^N\mid(k^2-j^2)$. Se prueba adem\'as la necesidad estricta de $2\nmid u_r$ para todo $N\ge 1$ mediante el contraejemplo universal $(k,j)=(0,2^{N-1})$ y se verifican testigos exactos m\'odulo $64$ ($u_r=17$, $A=3$).
+\end{abstract}
+
+\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3\times 3$; Nivel~3 ($N_3$); rama $c=1$; bloque \texttt{40 TNC}; levantamiento $2$-\'adico; verificaci\'on formal en Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos (estudiado por Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2025}) pregunta si existen nueve cuadrados enteros estrictamente positivos distintos $+z^2>0$ ($z\in\mathbb{Z}_{>0}$, sin factor com\'un global) cuyas tres filas, tres columnas y dos diagonales sumen $3E$.
+
+En MILO, los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) est\'an cerrados de manera incondicional en Lean~4. En el Nivel~3 ($N_3$: centros triprimos $E=p^{2a}q^{2b}r^{2c}$), la rama $c=1$ tiene $190/240$ configuraciones cerradas y $50/240$ abiertas ($10$ SC y $40$ TNC). En la Secci\'on~8.172 (\path{FORMAL_N3/TNC40_Unicidad2Adica_y_Mod64_8_172.lean}), el levantamiento $2$-\'adico del sistema lineal de dos ejes sobre $\mathbb{Z}/2^N\mathbb{Z}$ acopla las variables enteras $k$ y $j$ mediante una unidad impar $u_r$ (en particular $u_r=17$ en el r\'egimen mod~$64$). El Teorema~\#1591 caracteriza exactamente la geometr\'ia de soluciones cuando $s_q=w_q=s_r=1$.
+
+\textbf{Teorema \#1591 de MILO (con extensi\'on estructural).}
+\textit{Sean $N\in\mathbb{N}$, $u_r,k,j,\varepsilon_r\in\mathbb{Z}$ con $u_r\equiv 1\pmod{2}$, $\varepsilon_r\in\{+1,-1\}$, y $A\in\mathbb{Z}/2^N\mathbb{Z}$. Si}
+\[
+  A + u_r k = A + \varepsilon_r u_r j \qquad \text{en } \mathbb{Z}/2^N\mathbb{Z},
+\]
+\textit{entonces $k = j$ en $\mathbb{Z}/2^N\mathbb{Z}$ si $\varepsilon_r=+1$, y $k+j=0$ en $\mathbb{Z}/2^N\mathbb{Z}$ si $\varepsilon_r=-1$. M\'as a\'un, ambas posiciones del segundo eje ($2q_v-t=r_v$ y $2t-q_v=r_v$) equivalen a $k=\varepsilon_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$, implican $2^N\mid(k^2-j^2)$ en $\mathbb{Z}$, y la hip\'otesis $2\nmid u_r$ es estrictamente necesaria para todo $N\ge 1$.}
+
+\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado demuestra incondicionalmente el colapso diagonal/antidiagonal $2$-\'adico en el r\'egimen $s_q=w_q=s_r=1$ del bloque \texttt{40 TNC} (Secci\'on~8.172, rama $c=1$ de $N_3$). No cierra globalmente las \texttt{40 TNC} ni el Nivel~3 ($N_3$), ni resuelve el problema general $9/9$ para centros con $\omega(E)\ge 4$, los cuales permanecen expl\'icitamente abiertos.
+
+\section{Cancelaci\'on $2$-\'adica, puente Posici\'on~1 / Posici\'on~2 y descenso entero}
+
+El mecanismo algebraico central es la cancelaci\'on de factores impares m\'odulo $2^N$: por inducci\'on en $N$, si $c\equiv 1\pmod{2}$ y $2^N\mid cx$ en $\mathbb{Z}$, entonces $2^N\mid x$; equivalentemente, $c\cdot x = 0$ en $\mathbb{Z}/2^N\mathbb{Z}$ implica $x=0$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+
+En el r\'egimen $s_q=w_q=s_r=1$, los t\'erminos del segundo eje de \texttt{40 TNC} son
+\[
+  t = A + u_r k, \qquad q_v = 1\cdot(A + 1\cdot u_r k) = t, \qquad r_v = 1\cdot(A + \varepsilon_r u_r j).
+\]
+Por consiguiente, tanto la Posici\'on~1 ($2q_v - t = r_v$) como la Posici\'on~2 ($2t - q_v = r_v$) coinciden id\'enticamente con $t = r_v$, es decir, $A + u_r k = A + \varepsilon_r u_r j$ en $\mathbb{Z}/2^N\mathbb{Z}$. Restando $A$ y factorizando $u_r$ se obtiene $u_r(k-\varepsilon_r j)=0$ en $\mathbb{Z}/2^N\mathbb{Z}$. Como $u_r$ es impar, la cancelaci\'on $2$-\'adica produce el Teorema~\#1591 y la equivalencia bicondicional del Motor~1 ({\small\path{puente_segundo_eje_pos1_pos2_1591}}):
+\[
+  (2q_v-t=r_v \;\lor\; 2t-q_v=r_v) \iff (k = \varepsilon_r j \text{ en } \mathbb{Z}/2^N\mathbb{Z}),
+\]
+de donde $k^2 = (\varepsilon_r j)^2 = j^2$ en $\mathbb{Z}/2^N\mathbb{Z}$. El Motor~2 ({\small\path{descenso_2adico_y_cuadrado_k_j_1591}}) eleva el resultado a $\mathbb{Z}$, obteniendo $2^N\mid(k-j)$ ($\varepsilon_r=+1$), $2^N\mid(k+j)$ ($\varepsilon_r=-1$), la divisibilidad incondicional $2^N\mid(k^2-j^2)$ y la unicidad de la clase de $j$ en $\mathbb{Z}/2^N\mathbb{Z}$ dada $(A,u_r,k,\varepsilon_r)$.
+
+\section{Necesidad estricta de $2\nmid u_r$ y testigos m\'odulo $64$}
+
+El Motor~3 ({\small\path{necesidad_imparidad_ur_y_contraejemplo_par_1591}}) prueba que la imparidad de $u_r$ no puede debilitarse:
+\begin{itemize}
+  \item \textbf{Contraejemplo universal ($\forall N\ge 1$, $\forall u_r$ par):} escribiendo $u_r = 2m$ y tomando $k=0$, $j=2^{N-1}$, resulta $u_r j = m\cdot 2^N \equiv 0 \pmod{2^N}$, luego $A+u_r\cdot 0 = A+u_r\cdot 2^{N-1}$ en $\mathbb{Z}/2^N\mathbb{Z}$, pero $2^N\nmid 2^{N-1}$, as\'i que $0\neq 2^{N-1}$ en $\mathbb{Z}/2^N\mathbb{Z}$.
+  \item \textbf{Testigos en $\mathbb{Z}/4\mathbb{Z}$ ($u_r=2$, $A=3$):} para $\varepsilon_r=+1$, $(k,j)=(1,3)$ cumple $3+2\cdot 1 = 1 = 3+2\cdot 3$ en $\mathbb{Z}/4\mathbb{Z}$ con $1\neq 3$; para $\varepsilon_r=-1$, $(k,j)=(1,1)$ cumple $3+2\cdot 1 = 1 = 3-2\cdot 1$ en $\mathbb{Z}/4\mathbb{Z}$ con $1+1=2\neq 0$.
+\end{itemize}
+
+El Motor~4 ({\small\path{testigos_mod64_TNC_1591}}) certifica testigos en el r\'egimen real m\'odulo $64$ ($2^6$, $u_r=17$, $A=3$) de la Secci\'on~8.172:
+\begin{itemize}
+  \item \textbf{Rama diagonal ($\varepsilon_r=+1$):} $(k,j)=(7,71)$ cumple $3+17\cdot 7 \equiv 3+17\cdot 71 \equiv 58\pmod{64}$ y $64\mid(71-7)$.
+  \item \textbf{Rama antidiagonal ($\varepsilon_r=-1$):} $(k,j)=(5,59)$ cumple $3+17\cdot 5 \equiv 3-17\cdot 59 \equiv 24\pmod{64}$, $5+59=64\equiv 0\pmod{64}$ y $59^2-5^2 = 3456 = 64\cdot 54$.
+\end{itemize}
+
+\section{Verificaci\'on formal en Lean~4.36.0 + Mathlib}
+
+Los dos m\'odulos Lean del paquete se compilaron en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) con Lean~4.36.0 y configuraci\'on sincronizada en \path{lakefile.lean} y \path{lake-manifest.json}:
+\begin{itemize}
+  \item Paquete Lake: {\small\path{Teorema1591ColapsoDiagonalAntidiagonalTNC}}
+  \item Commit de Mathlib: {\small\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}
+\end{itemize}
+Ambos m\'odulos concluyeron con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y cero procesos Lean activos al finalizar.
+
+\begin{table}[h]
+\centering
+\caption{Correspondencia formal y auditor\'ia \texttt{\#print axioms} en Lean~4.36.0 + Mathlib.}
+\begin{tabular}{|p{6.2cm}|p{4.4cm}|p{4.1cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{\texttt{\#print axioms}} \\
+\hline
+{\footnotesize\texttt{colapso\_diagonal\_y\_}}\allowbreak{\footnotesize\texttt{antidiagonal\_TNC\_8\_172}} & Teorema~\#1591: $k=j$ ($\varepsilon_r=+1$) o $k+j=0$ ($\varepsilon_r=-1$) en $\mathbb{Z}/2^N\mathbb{Z}$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{puente\_segundo\_eje\_}}\allowbreak{\footnotesize\texttt{pos1\_pos2\_1591}} & Equivalencia desde Pos.~1 y Pos.~2 hacia $k=\varepsilon_r j$ y $k^2=j^2$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{descenso\_2adico\_y\_}}\allowbreak{\footnotesize\texttt{cuadrado\_k\_j\_1591}} & Divisibilidades $2^N\mid(k\mp j)$, $2^N\mid(k^2-j^2)$ y unicidad de $j$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{necesidad\_imparidad\_ur\_y\_}}\allowbreak{\footnotesize\texttt{contraejemplo\_par\_1591}} & Necesidad estricta de $2\nmid u_r$: testigos mod $4$ y $(0,2^{N-1})$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{testigos\_mod64\_TNC\_1591}} & Testigos exactos mod $64$ ($u_r=17,A=3$): $(7,71)$ y $(5,59)$ & \texttt{propext}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{teorema\_1591\_maestro\_colapso\_}}\allowbreak{\footnotesize\texttt{diagonal\_antidiagonal\_tnc}} & Conjunci\'on de \#1591, puente Pos.~1/2 + $2^N\mid(k^2-j^2)$ y $(0,2^{N-1})$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito de investigaci\'on, 2019.
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the existence of magic squares of squares}, preprint arXiv:2306.03891, 2023.
+\bibitem{AuelSinger2025} A.~Auel y M.~Singer, \emph{Geometric obstructions to $3\times 3$ magic squares of squares}, 2025.
+\bibitem{MILO8172} G.~A.~Rojas Avil\'es, \emph{M\'odulo interno MILO} {\small\path{FORMAL_N3/TNC40_Unicidad2Adica_y_Mod64_8_172.lean}}, l\'ineas 29--69 y 221--240 (Secci\'on~8.172, Nivel~3), 2026.
+\bibitem{Dem1591} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#1591 de MILO}, documento adjunto en este paquete, 2026.
+\end{thebibliography}
+
+\end{document}
